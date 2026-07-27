@@ -1,0 +1,29 @@
+import streamlit as st
+
+from src.dashboard.home import show_home
+
+st.set_page_config(
+    page_title="AI Emergency Mobility Platform",
+    page_icon="🚑",
+    layout="wide"
+)
+
+st.sidebar.title("🚑 Navigation")
+
+page = st.sidebar.radio(
+    "Select Module",
+    [
+        "🏠 Dashboard",
+        "🚦 Traffic",
+        "🚑 Emergency",
+        "📊 Analytics",
+        "🤖 AI Prediction"
+    ]
+)
+
+if page == "🏠 Dashboard":
+    show_home()
+
+else:
+    st.title(page)
+    st.info("🚧 This module will be developed in the next phase.")
